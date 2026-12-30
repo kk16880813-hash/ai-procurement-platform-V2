@@ -7,7 +7,7 @@
 <title>AI 采购决策平台 V2 · 供应商报价与交期试算</title>
 <meta name="description" content="同一批 200 支铣刀，三份报价。试着调整交期，查看哪家能按时供货、要多付多少钱，以及如何核对供应商履约记录。">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 <script src="./app.js" defer></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
     <div class="panelFoot"><span><i></i>满足交期</span><span><i></i>超出交期</span><span><i></i>到货期限</span><button id="reset" type="button">↺ 重置</button></div>
   </div>
   <div class="answer">
-    <div aria-live="polite" aria-atomic="true"><h2 id="pick">优先核实 B 的交付承诺</h2><p id="reason">只有 B 能在 7 天内到货。比最低报价 A 多付 240 元，报价交期缩短 7 天。</p></div>
+    <div aria-live="polite" aria-atomic="true"><h2 id="pick">优先核实 B 的交付承诺</h2><p id="reason">仅 B 的报价符合交期。比最低报价 A 多付 240 元，报价交期缩短 7 天。</p></div>
     <div class="actions"><button type="button" id="showMemo" class="primary">查看选商说明 <span>↗</span></button><a href="#tour">核对报价来源 ↓</a></div>
   </div>
   <div id="terms">模拟数据 · 三家均含税 13%，验收后 30 天付款。假设库存充足，同日起算且含运输。试算只按交期筛选、按总额排序，不执行下单。</div>
