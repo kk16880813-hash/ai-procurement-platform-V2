@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2035">
+<title>AI 采购决策平台 V2 · 供应商报价与交期试算</title>
+<meta name="description" content="同一批 200 支铣刀，三份报价。试着调整交期，查看哪家能按时供货、要多付多少钱，以及如何核对供应商履约记录。">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#case">跳至报价试算</a>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="#case"><img src="mark.svg" width="34" height="34" alt="">AI 采购决策平台 <small>V2</small></a>
+  <div class="navlinks"><a href="#case">交期试算</a><a href="#tour">界面导览</a><a href="#project">项目说明</a></div>
+  <a class="git" href="https://github.com/kk16880813-hash/ai-procurement-platform-V2">GitHub ↗</a>
+  <a class="support" href="https://afdian.com/a/kk16880813"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12a5.7 5.7 0 0 1 8.1-8.1l.9.9.9-.9A5.7 5.7 0 0 1 21 12Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></svg>支持项目</a>
+</nav></header>
+<main>
+<section id="case" aria-labelledby="question">
+<div class="wrap layout">
+  <div class="intro">
+    <div class="eyebrow"><span></span>模拟询价 <i>/</i> DEMO-PR-202</div>
+    <h1 id="question"><em id="days">7 天</em>内要到货，<br>该选哪家供应商？</h1>
+    <p class="lede">采购 200 支四刃硬质合金立铣刀，规格 Φ6 × 50 mm。调整到货期限，看看报价和交期如何影响选择。</p>
+  </div>
+  <div class="panel" aria-label="三家供应商报价，金额单位为人民币元">
+    <div class="ptop"><h2>报价与交期</h2><span id="count">1 / 3 家满足交期</span></div>
+    <div class="control">
+      <label for="limit">最长交期</label>
+      <div class="slide"><input id="limit" type="range" min="1" max="14" value="7" step="1" aria-describedby="terms"></div>
+      <output for="limit" id="current">7 天</output>
+    </div>
+    <div class="ticks" aria-label="选择交期上限">
+      <button type="button" data-limit="4">4 天</button>
+      <button type="button" data-limit="7" aria-pressed="true">7 天</button>
+      <button type="button" data-limit="8">8 天</button>
+      <button type="button" data-limit="12">12 天</button>
+    </div>
+    <div class="matrix">
+      <div class="r labels" aria-hidden="true"><span>供应商</span><span>含税总额</span><span>报价交期</span><span>到货判断</span></div>
+      <div class="quotes">
+        <div class="r offer" data-id="A"><b>A</b><div>¥9,600<small>¥48.00 / 支</small></div><div class="timeline"><span style="width:85.714%">12 天</span></div><span class="state">晚 5 天</span></div>
+        <div class="r offer ok" data-id="B"><b>B</b><div>¥9,840<small>¥49.20 / 支</small></div><div class="timeline"><span style="width:35.714%">5 天</span></div><span class="state">早 2 天</span></div>
+        <div class="r offer" data-id="C"><b>C</b><div>¥10,320<small>¥51.60 / 支</small></div><div class="timeline"><span style="width:57.143%">8 天</span></div><span class="state">晚 1 天</span></div>
+      </div>
+      <div class="r note" aria-hidden="true"><div></div><div></div><div class="axis"><span>0</span><span>7</span><span>14 天</span></div></div>
+    </div>
+    <div class="panelFoot"><span><i></i>满足交期</span><span><i></i>超出交期</span><span><i></i>到货期限</span><button id="reset" type="button">↺ 重置</button></div>
+  </div>
+  <div class="answer">
+    <div aria-live="polite" aria-atomic="true"><h2 id="pick">优先核实 B 的交付承诺</h2><p id="reason">只有 B 能在 7 天内到货。比最低报价 A 多付 240 元，报价交期缩短 7 天。</p></div>
+    <div class="actions"><button type="button" id="showMemo" class="primary">查看选商说明 <span>↗</span></button><a href="#tour">核对报价来源 ↓</a></div>
+  </div>
+  <div id="terms">模拟数据 · 三家均含税 13%，验收后 30 天付款。假设库存充足，同日起算且含运输。试算只按交期筛选、按总额排序，不执行下单。</div>
+  <noscript>当前展示 7 天的示例。请启用 JavaScript 体验交期试算，或直接阅读<a href="overview.pdf">项目介绍 PDF</a>。</noscript>
+</div>
+</section>
+<section id="tour" class="wrap band" aria-labelledby="tourTitle">
+  <div class="eyebrow"><span></span>产品界面 <i>/</i> PRODUCT TOUR</div>
+  <div class="sectionHead"><h2 id="tourTitle">选商理由，经得起复核吗？</h2><a href="overview.pdf">查看 8 页项目介绍 ↗</a></div>
+  <p class="sub">以下是实际前端使用模拟接口生成的截图。截图保留原始案例，不随上方试算变化。</p>
+  <div class="tabs" role="group" aria-label="切换产品界面">
+    <button type="button" aria-pressed="true">需求比价</button><button type="button">综合比选</button><button type="button">供应商画像</button><button type="button">历史不足</button><button type="button">采购工作台</button>
+  </div>
+  <div class="tourGrid">
+    <a id="preview" class="shot" href="assets/demand-comparison.png" aria-label="放大当前界面截图"><img src="assets/demand-comparison.png" alt="需求比价中 A、B、C 的原始报价行" loading="lazy"><span>查看大图 ⤢</span></a>
+    <div class="tourNote" aria-live="polite">
+      <div class="index" id="index">01 / 05</div>
+      <h3 id="insight">这 240 元从哪儿来？</h3>
+      <p id="explain">先核对需求 DEMO-M06，再对照 A、B 两份报价的第 5 行。规格、数量和计税口径一致后，才能比较单价。</p>
+      <div class="check" id="check">（49.20 − 48.00）× 200 = 240 元</div>
+      <div class="pair"><button type="button" id="prev" aria-label="上一张">←</button><button type="button" id="next" aria-label="下一张">→</button></div>
+    </div>
+  </div>
+</section>
+<section id="project" class="band"><div class="wrap about">
+  <div><div class="eyebrow"><span></span>项目说明 <i>/</i> ABOUT</div><h2>AI 采购决策平台 V2</h2>
+    <p>帮助采购人员整理比价依据，让审批人员能回查每条报价、交付记录和例外情况。</p>
+    <a href="https://github.com/kk16880813-hash/ai-procurement-platform-V2/blob/main/FEATURES.md">功能清单与路线图 ↗</a>　<a href="assets/architecture.png" id="arch">系统架构图 ↗</a>
+  </div>
+  <div class="qa">
+    <details open><summary>试算和综合评分有什么区别？</summary><p>本页只比较三份固定报价的交期和总额。综合比选还需查看履约记录，历史资料不足时系统会暂缓推荐。采购决定由人复核和审批。</p></details>
+    <details><summary>报价相差 720 元，能记作降本吗？</summary><p>10,320 元减去 9,600 元是本轮报价的最大差额。要核算实际降本，应先约定可比参考价，再用实际成交价和采购量复算。</p></details>
+    <details><summary>可以上传自己的报价表或下载源码吗？</summary><p>这是公开演示，使用虚构样例，不接收文件或真实采购数据。核心应用源码保持私有。欢迎通过 <a href="https://github.com/kk16880813-hash/ai-procurement-platform-V2/issues">GitHub Issues</a> 用模拟数据反馈使用场景。</p></details>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>KK　/　AI Procurement Platform V2</span><a href="https://github.com/kk16880813-hash/ai-procurement-platform-V2/blob/main/README.en.md">English</a><a href="https://github.com/kk16880813-hash/ai-procurement-platform-V2">GitHub ↗</a><a href="https://afdian.com/a/kk16880813">在爱发电支持 KK ↗</a></div><p class="wrap">赞助自愿，不包含源码授权、定制开发或交付承诺。</p></footer>
+<dialog id="memo" aria-labelledby="memoTitle">
+  <div class="dialogTitle"><h2 id="memoTitle">选商说明 · 模拟案例</h2><form method="dialog"><button aria-label="关闭选商说明">×</button></form></div>
+  <p id="memoText"></p>
+  <div class="actions"><button id="copy" class="primary" type="button">复制说明</button><span role="status" id="copied"></span></div>
+</dialog>
+<dialog id="zoom" aria-label="查看大图"><div class="dialogTitle"><strong id="caption"></strong><button type="button" id="scale">原始尺寸</button><form method="dialog"><button aria-label="关闭大图">×</button></form></div>
+  <div class="pan"><img alt="" id="full"></div>
+</dialog>
+</body>
+</html>
